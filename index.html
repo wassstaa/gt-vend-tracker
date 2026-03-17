@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#667eea">
+    <meta name="description" content="Track semua vend world dan item Anda di GrowTopia">
+    <title>GrowTopia Vend Tracker</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect fill='%23667eea' width='180' height='180'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='90' fill='white' font-family='Arial'>🌱</text></svg>">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23667eea' width='100' height='100'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='60' fill='white' font-family='Arial'>🌱</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1>🌱 GT Vend Tracker</h1>
+                <p>Kelola vend world Anda</p>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="app-nav">
+            <button class="nav-btn active" data-tab="dashboard">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">Dashboard</span>
+            </button>
+            <button class="nav-btn" data-tab="add">
+                <span class="nav-icon">➕</span>
+                <span class="nav-label">Tambah</span>
+            </button>
+            <button class="nav-btn" data-tab="search">
+                <span class="nav-icon">🔍</span>
+                <span class="nav-label">Cari</span>
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <!-- Dashboard Tab -->
+            <section id="dashboard" class="tab-section active">
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-num" id="total-worlds">0</div>
+                        <div class="stat-text">World</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num" id="total-items">0</div>
+                        <div class="stat-text">Item</div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>Daftar World</h2>
+                    <div id="worlds-list" class="worlds-list">
+                        <div class="empty-state">
+                            <p>📭 Belum ada world</p>
+                            <p class="small">Tambahkan world baru untuk memulai</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Add World Tab -->
+            <section id="add" class="tab-section">
+                <div class="section">
+                    <h2>Tambah World Vend</h2>
+                    <form id="add-world-form">
+                        <div class="form-group">
+                            <label>Nama World *</label>
+                            <input type="text" id="world-name" placeholder="Contoh: VendMyWorld1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Deskripsi</label>
+                            <input type="text" id="world-desc" placeholder="Vend utama saya">
+                        </div>
+
+                        <h3 style="margin-top: 20px; margin-bottom: 15px;">Tambah Item</h3>
+                        <div id="items-list"></div>
+
+                        <button type="button" class="btn btn-secondary" id="add-item-btn">
+                            ➕ Tambah Item
+                        </button>
+
+                        <button type="submit" class="btn btn-primary" style="margin-top: 15px;">
+                            💾 Simpan World
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Search Tab -->
+            <section id="search" class="tab-section">
+                <div class="section">
+                    <h2>Cari Item</h2>
+                    <div class="search-box">
+                        <input type="text" id="search-input" placeholder="Ketik nama item...">
+                    </div>
+                    <div id="search-results" class="search-results">
+                        <div class="empty-state">
+                            <p>🔍 Ketik untuk mencari item</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>GrowTopia Vend Tracker v1.0</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
